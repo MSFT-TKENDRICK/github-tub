@@ -1,9 +1,9 @@
 {
  "source": "visualstudio",
- "fetchedAt": "2026-11-19T15:49:49.191Z",
- "count": 63,
- "since": "2026-11-05",
- "until": "2026-11-19",
+ "fetchedAt": "2026-11-27T05:12:22.512Z",
+ "count": 66,
+ "since": "2026-11-19",
+ "until": "2026-11-26",
  "items": [
   {
    "id": "vs-255343",
@@ -2671,6 +2671,132 @@
     }
    ],
    "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/Blog_Bold-BI_banner-scaled.webp"
+  },
+  {
+   "id": "vs-257806",
+   "wpId": 257806,
+   "source": "visualstudio",
+   "date": "2026-11-19",
+   "publishedAt": "2026-11-19T21:30:48Z",
+   "modifiedAt": "2026-11-20T03:37:57Z",
+   "title": "Live technical training, wherever you are: A VSLive! benefit for Visual Studio subscribers",
+   "url": "https://devblogs.microsoft.com/visualstudio/live-technical-training-wherever-you-are-a-vslive-benefit-for-visual-studio-subscribers/",
+   "categories": [
+    "Visual Studio"
+   ],
+   "lede": "Developers are constantly speaking to me about how AI tool mastery has become an essential part of their everyday work. But learning how to use these tools effectively takes more than experimenting with a few prompts, and it often requires opportunities to learn that go beyond documentation and tutorials.",
+   "text": "Developers are constantly speaking to me about how AI tool mastery has become an essential part of their everyday work. But learning how to use these tools effectively takes more than experimenting with a few prompts, and it often requires opportunities to learn that go beyond documentation and tutorials.\n\nSome of the best technical skill development takes place when you can learn directly from an experienced practitioner why they chose one approach over another.\n\nSure, documentation can explain how a technology is supposed to work. But when you’re evaluating key architectural decisions, working through unfamiliar tools, or trying to discern the downstream implications of the choices you are making, having an opportunity to ask questions and explore different approaches can make a huge difference.\n\nLive virtual training can bring that kind of opportunity to developers wherever they work, so they can get real experience through expert-led, interactive learning environments.\n\nA better way to explore technical challenges\n\nConsider this: you’re working with an existing .NET application, and your team is working to determine how AI coding agents could help modernize it. You’re evaluating unique dependencies, architecture, testing requirements, and security considerations.\n\nThe interesting questions aren’t necessarily related to which commands to run. They’re more about what needs closer examination and how to plan for the work required.\n\nOr perhaps you’re designing an Azure application and evaluating different approaches to scalability, performance, and cost. While tutorials can help explain available services and architectural patterns, applying those approaches to your own requirements often involves balancing competing priorities.\n\nThat’s where an instructor-led virtual workshop can offer something special.\n\nInstead of simply seeing a technical solution in action, you can explore how an experienced instructor approaches the problem, understand the reasoning behind technical decisions, and ask questions about the alternatives.\n\nExplore VSLive! virtual training\n\nVSLive! offers live virtual technical training throughout the year, covering a variety of development technologies and topics.\n\nThese live virtual trainings vary from focused two-day workshops to multi-day technical deep dives and courses delivered over several weeks.\n\nHere are a few upcoming examples:\n\n- Immersive .NET Full Stack Training with Copilot (December 15–18, 2026): Spend four days building applications that connect the different layers of the .NET stack, from data access to web interfaces. You’ll come away with hands-on experience using these technologies together, along with new ways to incorporate GitHub Copilot into your development workflow.\n\n- Modernizing Legacy .NET Applications with AI Coding Agents (January 28–29, 2027): Work through the challenges of modernizing an older .NET application while exploring where AI coding agents can help. You’ll leave with a practical modernization approach, assessment templates, and reusable resources you can adapt to your own projects.\n\n- Mastering Microsoft Foundry: From First Agent to Production (February 4 – March 11, 2027): Follow the development of an AI agent from initial implementation through evaluation, monitoring, and security review. You’ll gain a clearer understanding of the decisions involved in preparing agents for production, with dedicated office hours to discuss questions and challenges.\n\nThese programs represent just a few of the available learning opportunities. Visit the VSLive! Virtual Training calendar to explore additional topics and upcoming sessions.\n\nYour Visual Studio Subscription can help\n\nEligible Visual Studio subscribers can access VSLive! event discounts of up to $900 off standard event pricing for both virtual training and in-person conferences. If you’re considering technical training, it’s worth checking out.\n\nVisit the Visual Studio Subscriber Portal to review your available VSLive! benefit and claim your discount code. Then explore the virtual training calendar to find a program that aligns with your interests.\n\nThanks for being part of the Visual Studio community!",
+   "links": [
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/Blog_Virtual-learning_banner-scaled.webp"
+    },
+    {
+     "text": "Immersive .NET Full Stack Training with Copilot",
+     "href": "https://vslive.com/events/training-seminars/2026/dec15/home.aspx"
+    },
+    {
+     "text": "Modernizing Legacy .NET Applications with AI Coding Agents",
+     "href": "https://attendailive.com/events/training-seminars/2027/jan28/home.aspx"
+    },
+    {
+     "text": "Mastering Microsoft Foundry: From First Agent to Production",
+     "href": "https://attendailive.com/events/training-seminars/2027/feb4/home.aspx"
+    },
+    {
+     "text": "VSLive! Virtual Training calendar",
+     "href": "https://vslive.com/home#virtual"
+    },
+    {
+     "text": "Visual Studio Subscriber Portal",
+     "href": "https://aka.ms/myvs"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/Blog_Virtual-learning_banner-scaled.webp"
+  },
+  {
+   "id": "vs-257839",
+   "wpId": 257839,
+   "source": "visualstudio",
+   "date": "2026-11-24",
+   "publishedAt": "2026-11-24T17:00:00Z",
+   "modifiedAt": "2026-11-20T21:15:54Z",
+   "title": "Visual Studio November Update – Faster Workflows, Better Reviews",
+   "url": "https://devblogs.microsoft.com/visualstudio/visual-studio-november-update-faster-workflows-better-reviews/",
+   "categories": [
+    "Visual Studio"
+   ],
+   "lede": "The November Visual Studio update reduces repeated work in large-solution workflows, adds MSBuild Restore in Open Folder, introduces Copilot Chat’s new engine and work controls, helps organize large pull-request reviews, and adds CSS color previews and IntelliSense.",
+   "text": "Long waits have a way of breaking concentration. Visual Studio now does less repeated work when you open or close large solutions, launch designers and dialogs, and refresh source-control status. In Open Folder, you can also restore MSBuild dependencies without opening a solution first.\n\nThe new Copilot Chat is now on by default for eligible accounts. It handles long sessions more smoothly, accepts files dragged directly into a prompt, keeps conversations in their own tabs, and remembers your conversation mode and tool permissions for each session. Copilot also helps when it’s time to review: Change Groups organizes large pull requests into focused groups with summaries and review guidance, so you can see the structure before opening every file. In the CSS editor, color swatches show stylesheet colors as you edit. Get the Visual Studio 2026 Stable Channel and let us know where these changes help you most.\n\nA More Responsive Visual Studio\n\nVisual Studio now does less redundant work when large solutions load and close. Reusing project-directory information when refreshing C++ comment tasks reduced the measured Parse Solution phase by about 20% for Chromium and 9% for Unreal Engine in the PR’s test scenarios. These figures measure that phase only, not total solution-load time. Separately, Visual Studio removes an unused telemetry query during solution opening.\n\nWhen you close a large solution, Visual Studio no longer rescans every open document for each project and cuts down on repeated file-watch cleanup. Solution Explorer source-control icon refreshes now run in bounded batches, giving the UI time to render in between. Legacy diagnostic providers also do less work when refreshing large Error List result sets.\n\nWhen you open Add New Item, Visual Studio loads template registrations for the current project family first instead of initializing every registered project type. You keep the same template choices and project-switching behavior. Windows Forms and UWP XAML designers also avoid repeating some setup work. These changes target Windows Forms designer setup overhead, not your form’s initialization code, and UWP XAML designer startup, not every XAML project type.\n\nRestore MSBuild Dependencies in Open Folder\n\nWorking from a folder doesn’t mean you have to open a solution before restoring dependencies. In Open Folder, right-click a supported solution or project file and select Restore to run the MSBuild Restore target through the existing folder build-action workflow.\n\nIf the project belongs to a discovered solution, Visual Studio keeps restore in that solution’s targeting context. The command doesn’t apply to CMake or other build providers, and it excludes C++ .vcxproj files.\n\nYour browser does not support video playback.\n\nA More Capable Copilot Chat\n\nCopilot Chat in Visual Studio just got a new engine. Starting with Visual Studio 2026 version 18.12, it runs on the Microsoft Copilot SDK developed by GitHub, the same technology powering GitHub Copilot CLI, the GitHub Copilot app, and VS Code. It’s on by default, and it’s a major upgrade: same models, more tasks solved, new ways to work.\n\nDrag files from Solution Explorer or Windows File Explorer into Chat to attach them to a prompt instead of opening them in the editor. This also addresses a request for drag-and-drop file references. You can use the Test agent to generate tests when Copilot and its testing capability are enabled.\n\nYour browser does not support video playback.\n\nChoose Interactive for request-and-response work or Autopilot to let the agent continue until it considers the task complete. Set Manual or Allow all tool permissions independently. With Autopilot and Manual together, tools not configured for automatic approval are rejected instead of waiting for a prompt. Selecting Allow all shows a warning. Visual Studio saves these modes with each session, and Configure Defaults opens the related Chat settings. These controls address a request to retain MCP and mode settings.\n\nThe new engine also brings ways of working with Copilot that the previous experience didn’t offer.\n\nSteer it mid-task. You no longer need to wait for Copilot to finish before redirecting it.",
+   "links": [
+    {
+     "text": "Visual Studio 2026 Stable Channel",
+     "href": "https://visualstudio.microsoft.com/downloads"
+    },
+    {
+     "text": "Copilot Chat in Visual Studio just got a new engine",
+     "href": "https://devblogs.microsoft.com/visualstudio/copilot-in-visual-studio-just-got-a-major-upgrade/"
+    },
+    {
+     "text": "request for drag-and-drop file references",
+     "href": "https://developercommunity.visualstudio.com/t/Drag-and-Drop-to-add-file-reference-in-G/10932863"
+    },
+    {
+     "text": "request to retain MCP and mode settings",
+     "href": "https://developercommunity.visualstudio.com/t/Copliot-chat-wont-save-MCP-and-mode-set/11150201"
+    },
+    {
+     "text": "preview stylesheet colors in the editor",
+     "href": "https://developercommunity.visualstudio.com/content/idea/490436/color-previewsadornments-in-css-less-scss-and-sass.html"
+    },
+    {
+     "text": "Visual Studio Hub",
+     "href": "https://aka.ms/vshub"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/vs18.12_add-new-item-dialog-performance-1.webp"
+  },
+  {
+   "id": "vs-257862",
+   "wpId": 257862,
+   "source": "visualstudio",
+   "date": "2026-11-24",
+   "publishedAt": "2026-11-24T11:00:58Z",
+   "modifiedAt": "2026-11-24T22:04:08Z",
+   "title": "Beyond the prompt: Discovering trusted technical perspectives with your Visual Studio subscription",
+   "url": "https://devblogs.microsoft.com/visualstudio/beyond-the-prompt-discovering-trusted-technical-perspectives-with-your-visual-studio-subscription/",
+   "categories": [
+    "Visual Studio"
+   ],
+   "lede": "AI is changing the speed at which developers can produce code. And with this change, a different challenge emerges: how do we ensure that what we’re building is secure, reliable, and maintainable? Not just an immediate answer AI-generated code can look convincing, compile successfully, and even pass critical tests without necessarily meeting an…",
+   "text": "AI is changing the speed at which developers can produce code. And with this change, a different challenge emerges: how do we ensure that what we’re building is secure, reliable, and maintainable?\n\nNot just an immediate answer\n\nAI-generated code can look convincing, compile successfully, and even pass critical tests without necessarily meeting an application’s security, maintainability, or architectural requirements.\n\nA passing test may confirm that an implementation produces the expected result without establishing whether the test adequately covers the requirements, edge cases, or failure conditions. When AI generates both the implementation and its tests, there’s also a risk that the tests reinforce assumptions in the generated code rather than independently validate the intended behavior.\n\nAnd the challenge extends beyond identifying errors. AI can suggest a technically plausible solution without accounting for every constraint or requirement of the application where it will be used. This means developers need to evaluate the assumptions behind an implementation and understand potential tradeoffs.\n\nThese considerations aren’t just limited to AI-generated code. Whether you’re evaluating a new framework, choosing an architecture, or modernizing an existing application, having trusted technical perspectives beyond the immediate implementation guidance is crucial.\n\nKeeping engineering judgment in the process\n\nOne way to address this challenge is to apply proven development practices that have been adapted to the rapidly changing technological landscape. That includes meaningful code reviews, the right kind of testing, and clear architectural expectations.\n\nIn his CODE Magazine article “AI-Assisted Development Without Losing Engineering Discipline” Sonu Kapoor explores how teams can put these practices to work. He examines how developers can take advantage of AI-assisted coding while maintaining responsibility for the quality of what they build.\n\nKapoor offers practical guidance on making engineering discipline part of the AI-assisted development process. For example, he recommends establishing shared instructions that communicate a team’s architectural standards and development conventions to AI tools. He also explores how code reviews need to evolve when developers may not have written every line themselves, and why AI-generated tests should validate expected behavior rather than simply confirm the generated implementation.\n\nThese are just a few of the considerations he explores as AI becomes part of everyday development. It’s a worthwhile read for anyone looking to make AI-assisted development more productive without losing sight of essential quality controls.\n\nExplore more with CODE Magazine\n\nKapoor’s article is just one example of the kinds of technical perspectives you can expect to find through CODE Magazine.\n\nIn Azure Well-Architected Framework in Practice, Vaibhav Gujral examines the tradeoffs developers and architects face when designing applications for Azure. For example, deploying an application across multiple regions can improve reliability and disaster recovery capabilities, but it also increases costs. Understanding an application’s recovery requirements helps teams determine whether that additional investment makes sense.\n\nCODE Magazine also gives developers opportunities to learn from real-world project experiences. Its Postmortems article series examines what worked, what didn’t, and the lessons developers took away, offering perspectives that can inform decisions in their own work.\n\nAnd it covers a range of technologies, including C#, .NET, Azure, and AI, alongside topics that speak to security, application architecture, and development practices.\n\nThe value goes beyond learning how to use a particular technology. CODE Magazine’s content provides an opportunity to explore different approaches, examine engineering decisions, and consider up to date practices that may be useful in your own projects.\n\nCODE Magazine: A Visual Studio Subscription benefit\n\nIf you’re an eligible Visual Studio subscriber, you already have access to this kind of content through your Subscription.",
+   "links": [
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/Blog_CODE-mag_banner-scaled.webp"
+    },
+    {
+     "text": "AI-Assisted Development Without Losing Engineering Discipline”",
+     "href": "https://codemag.com/Article/2610041/AI-Assisted-Development-Without-Losing-Engineering-Discipline"
+    },
+    {
+     "text": "CODE Magazine",
+     "href": "https://www.codemag.com/"
+    },
+    {
+     "text": "Azure Well-Architected Framework in Practice",
+     "href": "https://codemag.com/Article/2610061/Azure-Well-Architected-Framework-in-Practice"
+    },
+    {
+     "text": "Visual Studio Subscriber Benefits portal",
+     "href": "https://aka.ms/myvs"
+    },
+    {
+     "text": "CODE Magazine benefit documentation",
+     "href": "https://learn.microsoft.com/en-us/visualstudio/subscriptions/vs-code-magazine"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/Blog_CODE-mag_banner-scaled.webp"
   }
  ]
 }
