@@ -1,7 +1,7 @@
 {
  "source": "vscode",
- "fetchedAt": "2026-11-27T05:12:21.970Z",
- "count": 729,
+ "fetchedAt": "2026-12-04T02:25:24.325Z",
+ "count": 745,
  "releases": [
   {
    "version": "1.108",
@@ -330,6 +330,14 @@
    "downloadVersion": "1.148.0",
    "title": "Visual Studio Code 1.148",
    "itemCount": 18
+  },
+  {
+   "version": "1.149",
+   "date": "2026-12-02",
+   "url": "https://code.visualstudio.com/updates/v1_149",
+   "downloadVersion": "1.149.0",
+   "title": "Visual Studio Code 1.149",
+   "itemCount": 16
   }
  ],
  "items": [
@@ -9203,6 +9211,213 @@
    "date": "2026-11-25",
    "source": "vscode",
    "url": "https://code.visualstudio.com/updates/v1_148"
+  },
+  {
+   "h2": "Release highlights",
+   "title": "Release highlights",
+   "text": "A faster, more capable editor at the core of all your workflows. This week, opt in to smoother scrolling and faster, lighter syntax highlighting, and preview PDFs right in VS Code. When it's time to review, catch hidden secrets with agentic security reviews.\n- Editor performance: Try GPU-accelerated rendering for smoother scrolling, and faster syntax highlighting with WebAssembly.\n- PDF preview: Open PDF documents right in VS Code with text search, outline navigation, zoom, and side-by-side diffs in Source Control.\n- Model routers: Create and manage model routers without writing YAML.\n- Dev Containers: Reuse your Git credentials, continue editor chats without starting over, and try WSL containers without Docker.\n- Review changes: Pick a different base branch for comparing agent work.\n- Secrets detection: Catch unstructured credentials like passwords with /security-review.",
+   "links": [],
+   "id": "vsc-1.149-01",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Editor performance",
+   "title": "Editor performance",
+   "text": "The core editor is key to a smooth and responsive experience in VS Code. In this release, we've made performance improvements for syntax highlighting and rendering.",
+   "links": [],
+   "id": "vsc-1.149-02",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Editor performance",
+   "title": "Faster syntax highlighting with WebAssembly (Experimental)",
+   "text": "Setting: editor.textMateWebAssembly\n\nIn large files, it can take a while before the whole file is highlighted. In this release, you can opt in to a new WebAssembly build of vscode-textmate, the library that highlights code with TextMate grammars, compiled from its new Rust port.\n\nThe new experience produces the same colors as before, runs two to three times faster for most languages, and uses about half the memory to track each line. Some of the gain comes from the Rust port, but most comes from changes to Oniguruma, the regular expression library that TextMate grammars use. These changes speed up searches without changing their results. The pull request for the Rust port describes these changes and has more measurements.\n\nTo try it, enable editor.textMateWebAssembly and run Developer: Reload Window. VS Code reads this setting when the window starts, and it applies to all languages in the window.\n\nIf a file is highlighted differently with the setting on, let us know by filing an issue.",
+   "links": [
+    "https://github.com/microsoft/vscode-textmate",
+    "https://github.com/microsoft/vscode-textmate/pull/315",
+    "https://github.com/microsoft/vscode/issues"
+   ],
+   "id": "vsc-1.149-03",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Editor performance",
+   "title": "GPU rendering in the editor (Experimental)",
+   "text": "Setting: editor.experimentalGpuAcceleration\n\nIn this release, you can try an experimental GPU-accelerated renderer that reduces CPU work per frame and keeps scrolling smooth in large or dense editors. Written in Rust and compiled to WebAssembly, it draws the editor with your GPU instead of the DOM.\n\nDon't expect ordinary files to feel different: DOM rendering was already very fast, and in the first video, both renderers scroll at 120 frames per second. What changes is how much work each frame takes. GPU rendering used 27% less CPU time to scroll an ordinary file, and 57% less in a file with long lines and word wrap off, where DOM rendering needs many elements for each line. It also used less GPU time in both cases, but more when every frame shows a new screen of code, as when you drag the scrollbar through a large file.\n\nThe more the editor has to draw, the more GPU rendering helps.",
+   "links": [
+    "https://github.com/microsoft/vscode/issues"
+   ],
+   "id": "vsc-1.149-04",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Agents",
+   "title": "Agents in Dev Containers",
+   "text": "Settings: chat.agentHost.devContainer.credentialForwarding.enabled, chat.agentHost.devContainer.discovery.enabled, chat.agentHost.devContainer.containerEngine\n\nThis release adds several improvements for running agent sessions in Dev Containers:\n- Use your Git credentials (chat.agentHost.devContainer.credentialForwarding.enabled): Dev Container sessions automatically receive your Git configuration, credentials, and SSH and GPG agents, so agents can push, access private repositories, and sign commits without signing in again. Sessions with terminal sandboxing receive only your Git user name and email. Learn more about Git credentials in Dev Containers.\n- Continue chats from Dev Container editor windows: Select Open in Agents Window from the Chat view's ... menu to continue the current chat instead of starting a new one. Enable the experimental chat.agentHost.devContainer.discovery.enabled setting to also list these chats in the Agents window.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/dev-containers",
+    "https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_use-sandboxing-in-dev-containers",
+    "https://code.visualstudio.com/docs/agents/run/dev-containers#_git-configuration-and-credentials",
+    "https://code.visualstudio.com/docs/agents/run/dev-containers#_continue-chats-from-dev-container-editor-windows"
+   ],
+   "id": "vsc-1.149-05",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Agents",
+   "title": "Change the base branch for Branch Changes",
+   "text": "The Branch Changes changeset in the Agents window compares the session's work against the base branch recorded when the session started. That base isn't always the right one to review against.\n\nYou can now choose a different base branch for Branch Changes by opening the changeset dropdown in the Changes view, hovering over the Branch row, and selecting the pen icon.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/review-code-edits#_review-changes-in-the-agents-window"
+   ],
+   "id": "vsc-1.149-06",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Agents",
+   "title": "Arrange sessions with the keyboard",
+   "text": "Setting: sessions.splitSizing\n\nWhen you have several sessions side by side in the Agents window, you can now arrange them with the keyboard. These are the same shortcuts you already use for editor groups. On macOS, use Cmd instead of Ctrl.\n- Ctrl+K, then an arrow key: swap the session with the one next to it.\n- Ctrl+K, then Shift and an arrow key: move the session next to the other one, changing the layout.\n- Ctrl+K, then =: make all sessions the same size. This also works for editor groups.\n- Ctrl+K Ctrl+M: let one session take up all the space. Press it again to go back.\n\nYou can also drag a session by its title onto another one to swap them.\n\nTo keep all sessions the same size as you open and close them, set sessions.splitSizing to distribute.",
+   "links": [],
+   "id": "vsc-1.149-07",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Agents",
+   "title": "Add pull request comments from the Agents window (Experimental)",
+   "text": "Settings: chat.experimental.agentsWindowPRComments, chat.experimental.agentsWindowEditorComments\n\nPreviously, you had to switch to GitHub to leave a review comment on a session's pull request. With chat.experimental.agentsWindowPRComments and chat.experimental.agentsWindowEditorComments enabled, you can comment on a line in the pull request diff in the Agents window and select Add PR Comment to post it to the pull request instead of sending it to the agent.",
+   "links": [],
+   "id": "vsc-1.149-08",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Agents",
+   "title": "Separate test files in the Changes view",
+   "text": "Setting: sessions.changes.testFilePatterns\n\nWhen reviewing an agent's changes in the Agents window, test files are mixed alphabetically with implementation files in the Changes view and multi-file diff editor. You can now separate test files to simplify reviewing implementation changes.\n\nSelect Separate Test Files from the Toggle Details dropdown, the Files View submenu, or the Changes view title menu:\n- Matching test files group into a collapsible Test Files section with a file count badge in list view, tree view, Floating Details, and modal diff sidebars.\n- In multi-repository sessions, test files are grouped within each repository.\n- The Changes multi-file diff editor reorders diffs to match, placing test diffs after source files.\n\nDefault patterns in sessions.changes.testFilePatterns cover common test conventions across TypeScript, JavaScript, Python, Go, Rust, C, C++, Ruby, C#, Java, Kotlin, PHP, Swift, and standard test folders.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/review-code-edits#_separate-test-files"
+   ],
+   "id": "vsc-1.149-09",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Chat",
+   "title": "Model router configuration editor (Experimental)",
+   "text": "Setting: chat.copilot.modelRouter.enabled\n\nSince we introduced model routers in 1.147, we've made them easier to find, create, and understand. With a model router, you describe which model you want for which kind of work, and the router picks the model for a chat from those routes.\n\nYour routers now have their own Routers tab in the model picker. You can pick one there, open its details to see its routes, or select New Router to add one without leaving the chat. Searching the model picker finds your routers along with your models. To start every new chat on a router, set chat.defaultModel to model-router: followed by the router's file name without .model-router.yaml, such as model-router:daily-driver.\n\nYou also no longer have to write a router as a YAML file. Run Chat: Manage Language Models from the Command Palette and select the new Model Routers tab to see and search all your routers and their routes.",
+   "links": [
+    "https://code.visualstudio.com/updates/v1_147#_decision-model-based-model-routers-experimental",
+    "https://code.visualstudio.com/docs/agent-customization/automatic-model-selection#_use-model-routers",
+    "https://github.com/microsoft/vscode/issues"
+   ],
+   "id": "vsc-1.149-10",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Chat",
+   "title": "Detect secrets with security review (Preview)",
+   "text": "Setting: chat.copilot.securityReview.secretDetection.enabled\n\nWhen running an agentic security review with /security-review in Copilot harness sessions, you can opt in to also detect credentials without a recognizable token format, such as passwords, using GitHub's purpose-built secret detection model. The setting applies to new and resumed sessions and requires preview features to be allowed by your organization. Learn more about secret scanning.\n\nThe scan is off by default and consumes AI credits under the Secret Protection AI Credit SKU.",
+   "links": [
+    "https://docs.github.com/code-security/concepts/secret-security/secret-scanning"
+   ],
+   "id": "vsc-1.149-11",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Chat",
+   "title": "Real-time chat response statistics (Experimental)",
+   "text": "Settings: chat.responseStats, chat.responseStatsTokens\n\nWhen an agent works on a long task, it's hard to tell how long it has been running or whether it's still producing output.\n\nWhile a response runs, the progress indicator at the bottom of the response shows the working time and the output tokens after the progress message, for example Bribing the hamster · 47s · 879 tokens. The working time excludes the time spent waiting for your confirmation.\n\nUse these settings to change what the stats show:\n- chat.responseStats: Show the stats after the progress message (progressWithMessage, the default), in place of the progress message (progress), next to the chat title (title), or not at all (off).\n- chat.responseStatsTokens: Show the output speed of the latest model call in tokens per second (speed, the default in Stable), such as 62 tk/s, or the output tokens of the response so far (count, the default in Insiders), as in the video.",
+   "links": [
+    "https://code.visualstudio.com/docs/chat/chat-overview#_customize-the-chat-display"
+   ],
+   "id": "vsc-1.149-12",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Preview PDF files",
+   "text": "PDF files now open in a read-only preview, instead of a message that the file is binary. The preview uses PDF.js and works on desktop and in VS Code for the Web. If you installed an extension that opens PDF files, it still opens them.\n- Search the document with Ctrl+F. The matches are highlighted and counted.\n- Go to a page by its number or label with Ctrl+G, or to a section of the document's outline with Ctrl+Shift+O.\n- Zoom from the editor title or the status bar, or with Ctrl and the mouse wheel.\n- Select and copy text, and follow the document's links.\n\nOn macOS, use Cmd instead of Ctrl, except for Ctrl+G.\n\nWhen the file changes on disk, the preview reloads and keeps your place. When you open a changed PDF from the Source Control view, the two versions show side by side.",
+   "links": [
+    "https://mozilla.github.io/pdf.js/"
+   ],
+   "id": "vsc-1.149-13",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Duplicate integrated browser tabs",
+   "text": "You can now right-click an integrated browser tab and select Duplicate Tab to open the same page in a new tab next to it.",
+   "links": [
+    "https://code.visualstudio.com/docs/debugtest/integrated-browser"
+   ],
+   "id": "vsc-1.149-14",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Keyboard shortcuts match your keyboard layout on Wayland",
+   "text": "Setting: keyboard.waylandKeymap\n\nOn Linux in a Wayland session, keyboard shortcuts could run the wrong command when your keyboard layout wasn't a US layout. VS Code got the layout from XWayland, which often reports a US layout or one you used earlier. For example, on a French AZERTY layout, Ctrl+Z closed the editor instead of undoing, and on Programmer Dvorak, the Toggle Terminal shortcut zoomed in.\n\nIn this release, VS Code reads the layout from the Wayland compositor. Shortcuts run the command they're bound to, and menus and the Keyboard Shortcuts editor show them with the characters of your layout. If you replace your layout with another one while VS Code is running, for example, from French to German, shortcuts follow the new layout without a restart. Learn more about how VS Code handles keyboard layouts.\n\nThis applies when your keymap has one layout. A keymap with several layouts, such as us,ru, is still read from XWayland, as before.",
+   "links": [
+    "https://code.visualstudio.com/docs/configure/keybindings#_keyboard-layouts"
+   ],
+   "id": "vsc-1.149-15",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Deprecated features and settings",
+   "title": "Upcoming deprecations",
+   "text": "- The Local harness is deprecated and will be removed in February 2027.",
+   "links": [
+    "https://code.visualstudio.com/updates/v1_146#_copilot-harness-and-deprecation-of-the-local-harness"
+   ],
+   "id": "vsc-1.149-16",
+   "version": "1.149",
+   "date": "2026-12-02",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_149"
   }
  ]
 }

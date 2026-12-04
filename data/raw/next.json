@@ -1,9 +1,9 @@
 {
  "source": "next",
- "fetchedAt": "2026-11-27T05:12:22.917Z",
- "count": 41,
- "since": "2026-11-19",
- "until": "2026-11-26",
+ "fetchedAt": "2026-12-04T02:25:27.582Z",
+ "count": 43,
+ "since": "2026-11-26",
+ "until": "2026-12-03",
  "items": [
   {
    "id": "next-posts-dsyme-generative-ai-changing-inputs",
@@ -1041,6 +1041,84 @@
     }
    ],
    "image": "https://githubnext.com/og/posts/four-knobs.png"
+  },
+  {
+   "id": "next-posts-token-efficiency-is-security",
+   "source": "next",
+   "kind": "posts",
+   "date": "2026-11-30",
+   "title": "Automation aligns token efficiency and least privilege.",
+   "url": "https://githubnext.com/posts/token-efficiency-is-security/",
+   "lede": "Optimizing your automations for cost also right-sizes their permissions.",
+   "text": "astro-island>*]:col-[prose] [&>img]:col-[breakout-md] [&>video]:col-[breakout-md] [&>p:has(>img:only-child)]:col-[breakout-md] [&>p:has(>video:only-child)]:col-[breakout-md] [&>p:has(>a:only-child>img:only-child)]:col-[breakout-md] [&>.wide]:col-[breakout-md] [&>astro-island>.wide]:col-[breakout-md] [&>p:has(>:is(img,video).wide:only-child)]:col-[breakout-md] [&>p:has(>a:only-child>img.wide:only-child)]:col-[breakout-md] [&>p:has(>a.wide:only-child>img:only-child)]:col-[breakout-md] [&>.breakout-sm]:col-[breakout-sm] [&>astro-island>.breakout-sm]:col-[breakout-sm] [&>p:has(>:is(img,video).breakout-sm:only-child)]:col-[breakout-sm] [&>p:has(>a:only-child>img.breakout-sm:only-child)]:col-[breakout-sm] [&>p:has(>a.breakout-sm:only-child>img:only-child)]:col-[breakout-sm] [&>.wider]:col-[breakout-lg] [&>astro-island>.wider]:col-[breakout-lg] [&>p:has(>:is(img,video).wider:only-child)]:col-[breakout-lg] [&>p:has(>a:only-child>img.wider:only-child)]:col-[breakout-lg] [&>p:has(>a.wider:only-child>img:only-child)]:col-[breakout-lg] [&>.full]:col-[page] [&>astro-island>.full]:col-[page] [&>p:has(>:is(img,video).full:only-child)]:col-[page] [&>p:has(>a:only-child>img.full:only-child)]:col-[page] [&>p:has(>a.full:only-child>img:only-child)]:col-[page] [&>.full-no-margin]:col-[bleed] [&>astro-island>.full-no-margin]:col-[bleed] [&>p:has(>:is(img,video).full-no-margin:only-child)]:col-[bleed] [&>p:has(>a:only-child>img.full-no-margin:only-child)]:col-[bleed] [&>p:has(>a.full-no-margin:only-child>img:only-child)]:col-[bleed] [&>.prose-width]:col-[prose] [&>astro-island>.prose-width]:col-[prose] [&>p:has(>:is(img,video).prose-width:only-child)]:col-[prose] [&>p:has(>a:only-child>img.prose-width:only-child)]:col-[prose] [&>p:has(>a.prose-width:only-child>img:only-child)]:col-[prose] [&>[data-article-width=prose]]:col-[prose] [&>astro-island>[data-article-width=prose]]:col-[prose] [&>p:has(>:is(img,video)[data-article-width=prose]:only-child)]:col-[prose] [&>p:has(>a:only-child>img[data-article-width=prose]:only-child)]:col-[prose] [&>p:has(>a[data-article-width=prose]:only-child>img:only-child)]:col-[prose] [&>[data-article-width=breakout-sm]]:col-[breakout-sm] [&>astro-island>[data-article-width=breakout-sm]]:col-[breakout-sm] [&>p:has(>:is(img,video)[data-article-width=breakout-sm]:only-child)]:col-[breakout-sm] [&>p:has(>a:only-child>img[data-article-width=breakout-sm]:only-child)]:col-[breakout-sm] [&>p:has(>a[data-article-width=breakout-sm]:only-child>img:only-child)]:col-[breakout-sm] [&>[data-article-width=breakout-md]]:col-[breakout-md] [&>astro-island>[data-article-width=breakout-md]]:col-[breakout-md] [&>p:has(>:is(img,video)[data-article-width=breakout-md]:only-child)]:col-[breakout-md] [&>p:has(>a:only-child>img[data-article-width=breakout-md]:only-child)]:col-[breakout-md] [&>p:has(>a[data-article-width=breakout-md]:only-child>img:only-child)]:col-[breakout-md] [&>[data-article-width=breakout-lg]]:col-[breakout-lg] [&>astro-island>[data-article-width=breakout-lg]]:col-[breakout-lg] [&>p:has(>:is(img,video)[data-article-width=breakout-lg]:only-child)]:col-[breakout-lg] [&>p:has(>a:only-child>img[data-article-width=breakout-lg]:only-child)]:col-[breakout-lg] [&>p:has(>a[data-article-width=breakout-lg]:only-child>img:only-child)]:col-[breakout-lg] [&>[data-article-width=page]]:col-[page] [&>astro-island>[data-article-width=page]]:col-[page] [&>p:has(>:is(img,video)[data-article-width=page]:only-child)]:col-[page] [&>p:has(>a:only-child>img[data-article-width=page]:only-child)]:col-[page] [&>p:has(>a[data-article-width=page]:only-child>img:only-child)]:col-[page] [&>[data-article-width=bleed]]:col-[bleed] [&>astro-island>[data-article-width=bleed]]:col-[bleed] [&>p:has(>:is(img,video)[data-article-width=bleed]:only-child)]:col-[bleed] [&>p:has(>a:only-child>img[data-article-width=bleed]:only-child)]:col-[bleed] [&>p:has(>a[data-article-width=bleed]:only-child>img:only-child)]:col-[bleed] max-[943px]:[&>.mobile-full]:col-[bleed] font-n-serif text-n-reading leading-n-reading text-n-ink [&>p]:[text-wrap:pretty] [&_strong]:font-semibold [&>h1]:mt-10 [&>h1]:font-n-heading [&>h1]:text-n-article-h1 [&>h1]:font-semibold…",
+   "links": [
+    {
+     "text": "audit-and-optimize pattern",
+     "href": "https://github.blog/ai-and-ml/github-copilot/improving-token-efficiency-in-github-agentic-workflows/"
+    },
+    {
+     "text": "secure meta-harness",
+     "href": "https://github.blog/ai-and-ml/generative-ai/under-the-hood-security-architecture-of-github-agentic-workflows/"
+    },
+    {
+     "text": "Cloud Hypervisor",
+     "href": "https://github.com/cloud-hypervisor/cloud-hypervisor"
+    },
+    {
+     "text": "NVX",
+     "href": "https://github.com/microsoft/nvx"
+    },
+    {
+     "text": "gh-aw-firewall",
+     "href": "https://github.com/github/gh-aw-firewall"
+    },
+    {
+     "text": "optimization",
+     "href": "https://github.com/github/gh-aw-firewall/pull/6087"
+    },
+    {
+     "text": "Replacing the pin",
+     "href": "https://github.com/github/gh-aw/pull/74199"
+    },
+    {
+     "text": "some models are far more susceptible to prompt injection than others",
+     "href": "https://arxiv.org/pdf/2603.15714"
+    }
+   ],
+   "image": "https://githubnext.com/og/posts/token-efficiency-is-security.png"
+  },
+  {
+   "id": "next-projects-projections",
+   "source": "next",
+   "kind": "projects",
+   "date": "2026-12-01",
+   "title": "Projections",
+   "url": "https://githubnext.com/projects/projections/",
+   "lede": "Review code changes without reviewing code",
+   "text": "astro-island>*]:col-[prose] [&>img]:col-[breakout-md] [&>video]:col-[breakout-md] [&>p:has(>img:only-child)]:col-[breakout-md] [&>p:has(>video:only-child)]:col-[breakout-md] [&>p:has(>a:only-child>img:only-child)]:col-[breakout-md] [&>.wide]:col-[breakout-md] [&>astro-island>.wide]:col-[breakout-md] [&>p:has(>:is(img,video).wide:only-child)]:col-[breakout-md] [&>p:has(>a:only-child>img.wide:only-child)]:col-[breakout-md] [&>p:has(>a.wide:only-child>img:only-child)]:col-[breakout-md] [&>.breakout-sm]:col-[breakout-sm] [&>astro-island>.breakout-sm]:col-[breakout-sm] [&>p:has(>:is(img,video).breakout-sm:only-child)]:col-[breakout-sm] [&>p:has(>a:only-child>img.breakout-sm:only-child)]:col-[breakout-sm] [&>p:has(>a.breakout-sm:only-child>img:only-child)]:col-[breakout-sm] [&>.wider]:col-[breakout-lg] [&>astro-island>.wider]:col-[breakout-lg] [&>p:has(>:is(img,video).wider:only-child)]:col-[breakout-lg] [&>p:has(>a:only-child>img.wider:only-child)]:col-[breakout-lg] [&>p:has(>a.wider:only-child>img:only-child)]:col-[breakout-lg] [&>.full]:col-[page] [&>astro-island>.full]:col-[page] [&>p:has(>:is(img,video).full:only-child)]:col-[page] [&>p:has(>a:only-child>img.full:only-child)]:col-[page] [&>p:has(>a.full:only-child>img:only-child)]:col-[page] [&>.full-no-margin]:col-[bleed] [&>astro-island>.full-no-margin]:col-[bleed] [&>p:has(>:is(img,video).full-no-margin:only-child)]:col-[bleed] [&>p:has(>a:only-child>img.full-no-margin:only-child)]:col-[bleed] [&>p:has(>a.full-no-margin:only-child>img:only-child)]:col-[bleed] [&>.prose-width]:col-[prose] [&>astro-island>.prose-width]:col-[prose] [&>p:has(>:is(img,video).prose-width:only-child)]:col-[prose] [&>p:has(>a:only-child>img.prose-width:only-child)]:col-[prose] [&>p:has(>a.prose-width:only-child>img:only-child)]:col-[prose] [&>[data-article-width=prose]]:col-[prose] [&>astro-island>[data-article-width=prose]]:col-[prose] [&>p:has(>:is(img,video)[data-article-width=prose]:only-child)]:col-[prose] [&>p:has(>a:only-child>img[data-article-width=prose]:only-child)]:col-[prose] [&>p:has(>a[data-article-width=prose]:only-child>img:only-child)]:col-[prose] [&>[data-article-width=breakout-sm]]:col-[breakout-sm] [&>astro-island>[data-article-width=breakout-sm]]:col-[breakout-sm] [&>p:has(>:is(img,video)[data-article-width=breakout-sm]:only-child)]:col-[breakout-sm] [&>p:has(>a:only-child>img[data-article-width=breakout-sm]:only-child)]:col-[breakout-sm] [&>p:has(>a[data-article-width=breakout-sm]:only-child>img:only-child)]:col-[breakout-sm] [&>[data-article-width=breakout-md]]:col-[breakout-md] [&>astro-island>[data-article-width=breakout-md]]:col-[breakout-md] [&>p:has(>:is(img,video)[data-article-width=breakout-md]:only-child)]:col-[breakout-md] [&>p:has(>a:only-child>img[data-article-width=breakout-md]:only-child)]:col-[breakout-md] [&>p:has(>a[data-article-width=breakout-md]:only-child>img:only-child)]:col-[breakout-md] [&>[data-article-width=breakout-lg]]:col-[breakout-lg] [&>astro-island>[data-article-width=breakout-lg]]:col-[breakout-lg] [&>p:has(>:is(img,video)[data-article-width=breakout-lg]:only-child)]:col-[breakout-lg] [&>p:has(>a:only-child>img[data-article-width=breakout-lg]:only-child)]:col-[breakout-lg] [&>p:has(>a[data-article-width=breakout-lg]:only-child>img:only-child)]:col-[breakout-lg] [&>[data-article-width=page]]:col-[page] [&>astro-island>[data-article-width=page]]:col-[page] [&>p:has(>:is(img,video)[data-article-width=page]:only-child)]:col-[page] [&>p:has(>a:only-child>img[data-article-width=page]:only-child)]:col-[page] [&>p:has(>a[data-article-width=page]:only-child>img:only-child)]:col-[page] [&>[data-article-width=bleed]]:col-[bleed] [&>astro-island>[data-article-width=bleed]]:col-[bleed] [&>p:has(>:is(img,video)[data-article-width=bleed]:only-child)]:col-[bleed] [&>p:has(>a:only-child>img[data-article-width=bleed]:only-child)]:col-[bleed] [&>p:has(>a[data-article-width=bleed]:only-child>img:only-child)]:col-[bleed] max-[943px]:[&>.mobile-full]:col-[bleed] font-n-serif text-n-reading leading-n-reading text-n-ink [&>p]:[text-wrap:pretty] [&_strong]:font-semibold [&>h1]:mt-10 [&>h1]:font-n-heading [&>h1]:text-n-article-h1 [&>h1]:font-semibold…",
+   "links": [
+    {
+     "text": "Projections",
+     "href": "https://github.com/githubnext/projections"
+    },
+    {
+     "text": "Repo Visualization",
+     "href": "https://githubnext.com/projects/repo-visualization/"
+    },
+    {
+     "text": "Common Expression Language",
+     "href": "https://cel.dev/"
+    },
+    {
+     "text": "Discussions",
+     "href": "https://github.com/githubnext/projections/discussions"
+    },
+    {
+     "text": "X",
+     "href": "https://x.com/GitHubNext"
+    }
+   ],
+   "image": "https://githubnext.com/og/projects/projections.png"
   }
  ]
 }

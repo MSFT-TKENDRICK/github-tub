@@ -1,9 +1,9 @@
 {
  "source": "visualstudio",
- "fetchedAt": "2026-11-27T05:12:22.512Z",
- "count": 66,
- "since": "2026-11-19",
- "until": "2026-11-26",
+ "fetchedAt": "2026-12-04T02:25:25.090Z",
+ "count": 69,
+ "since": "2026-11-26",
+ "until": "2026-12-03",
  "items": [
   {
    "id": "vs-255343",
@@ -2797,6 +2797,118 @@
     }
    ],
    "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/Blog_CODE-mag_banner-scaled.webp"
+  },
+  {
+   "id": "vs-257848",
+   "wpId": 257848,
+   "source": "visualstudio",
+   "date": "2026-11-30",
+   "publishedAt": "2026-11-30T16:00:00Z",
+   "modifiedAt": "2026-12-02T21:23:01Z",
+   "title": "Build for What’s Next: A New Compatibility Model for Visual Studio Extensions",
+   "url": "https://devblogs.microsoft.com/visualstudio/a-new-compatibility-model-for-visual-studio-extensions/",
+   "categories": [
+    "Visual Studio"
+   ],
+   "lede": "Visual Studio 2026 version 18.12 lets extension authors publish multiple SDK-targeted payloads under one Marketplace entry, and Visual Studio installs the right one automatically, so you can adopt new APIs without leaving earlier versions behind.",
+   "text": "Last year, with Visual Studio 2026, we took the first step in modernizing extension compatibility: the Visual Studio Installer now automatically brings your installed VSIX extensions forward when you upgrade from Visual Studio 2022. Extensions built against supported APIs keep working across Visual Studio releases.\n\nVisual Studio 2026 version 18.12 completes the model: extension authors can now build and publish multiple SDK-targeted payloads under one Marketplace entry, and Visual Studio automatically selects the payload that fits each customer’s installation. Adopt the newest APIs without leaving earlier Visual Studio versions behind.\n\nHere’s how the new model works across build tooling, Marketplace publishing, and extension acquisition.\n\nBuild Tooling\n\nTargeting multiple Visual Studio versions is now a project-file change. Declare multiple top-level SDKs and target framework monikers, and the build produces a payload for each one. For example, a project that targets the 17.14 and 18.12 SDKs produces two payloads: the 18.12 payload can use the newest APIs, while the 17.14 payload remains available for compatible Visual Studio installations.\n\n<Project Sdk=\"Microsoft.VisualStudio.Sdk.Build\">\r\n<PropertyGroup>\r\n<TargetFrameworks>vs17_14;vs18_12</TargetFrameworks>\r\n<ExtensionType>VisualStudio.Extensibility</ExtensionType>\r\n<LangVersion>latest</LangVersion>\r\n</PropertyGroup>\r\n</Project>\n\nFor detailed instructions and project-file examples, see the updated extension build tooling documentation.\n\nMarketplace\n\nMarketplace now supports multiple payloads under a single extension entry. Authors can upload payloads targeting different SDK versions and manage them together in the updated publishing experience. Customers still see one entry, and the payload details stay behind the scenes, so they can install without choosing among versions.\n\nMultiple payloads are available for Marketplace entries that support Visual Studio 2022 or later.\n\nAcquisition\n\nSupporting multiple Visual Studio versions gives authors more choices, but customers should never have to think about it. The installer automatically selects the best available payload for each customer’s version of Visual Studio. For example, if an extension offers payloads built against the 17.14 and 18.12 SDKs, Visual Studio 17.14 receives the 17.14 payload and Visual Studio 18.12 receives the 18.12 payload. Visual Studio applies the same selection logic when the extension is updated.\n\nFor more information on how to publish multiple VSIX payloads under one Marketplace entry and how Visual Studio selects which payload to install, please see our documentation.\n\nDocumentation and Feedback\n\nWe revamped the Visual Studio extensibility documentation site to make it easier to find what you need as you build for the new model. You can find it at https://aka.ms/extendvs.\n\nIf you run into a problem or have feedback, please file an issue at https://aka.ms/extendvs-issues.\n\nBuilding what’s next, together\n\nOver the past year, we worked closely with extension authors to understand their compatibility challenges. Together, we shaped a model that is simple, complete, and ready for the complexity of Visual Studio versioning, while honoring the vibrant extension ecosystem we have built over many years.\n\nWith Visual Studio 2026 version 18.12, we are releasing the first new 18.x SDK versions in more than a year, and you can publish extensions built against them to Marketplace. New APIs for common controls and support for the new unified settings experience in Visual Studio are ready for you to use. The developer landscape is changing quickly, especially with AI, and we can’t wait to see how you adapt, modernize, and create entirely new experiences for Visual Studio users. The updated compatibility model is ready. Let’s reignite extension building!\n\nHappy coding!",
+   "links": [
+    {
+     "text": "extension build tooling",
+     "href": "https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio-extensibility/ship/create-vsix-with-project-sdk?view=visualstudio"
+    },
+    {
+     "text": "documentation",
+     "href": "https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio-extensibility/ship/publish-multiple-payloads?view=visualstudio"
+    },
+    {
+     "text": "https://aka.ms/extendvs",
+     "href": "https://aka.ms/extendvs"
+    },
+    {
+     "text": "https://aka.ms/extendvs-issues",
+     "href": "https://aka.ms/extendvs-issues"
+    },
+    {
+     "text": "common controls",
+     "href": "https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio-extensibility/advanced/common-controls?view=visualstudio"
+    },
+    {
+     "text": "settings",
+     "href": "https://learn.microsoft.com/en-us/visualstudio/extensibility/visualstudio-extensibility/recipes/settings?view=visualstudio"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/vs18.12_marketplace-extension-download-menu.webp"
+  },
+  {
+   "id": "vs-257901",
+   "wpId": 257901,
+   "source": "visualstudio",
+   "date": "2026-12-02",
+   "publishedAt": "2026-12-02T13:00:40Z",
+   "modifiedAt": "2026-12-02T19:31:40Z",
+   "title": "Customize Visual Studio with our latest settings updates!",
+   "url": "https://devblogs.microsoft.com/visualstudio/customize-visual-studio-with-our-latest-settings-updates/",
+   "categories": [
+    "Modernization",
+    "Productivity",
+    "Visual Studio"
+   ],
+   "lede": "With Visual Studio 2026, we introduced a new settings experience that made it easier to find, understand, and change your settings, all within a more consistent and unified experience. Since then, we’ve continued building on it, and we’re excited to share some of the biggest customization updates yet. Fonts & Colors is the first big […]",
+   "text": "With Visual Studio 2026, we introduced a new settings experience that made it easier to find, understand, and change your settings, all within a more consistent and unified experience. Since then, we’ve continued building on it, and we’re excited to share some of the biggest customization updates yet.\n\nFonts & Colors is the first big one, and with the Visual Studio November update, it’s now available to everyone. Next up is Keyboard Shortcuts, which you can already try in the latest Insiders release. There’s more to explore than what we’ve highlighted here today, but Fonts & Colors and Keyboard Shortcuts are two great places to start. Give them a try and let us know how the overall experience is working for you.\n\nA new home for Fonts & Colors\n\nThe new experience makes it easy to search across settings, browse them by category, and customize items directly in the settings grid.\n\nAs with other modern settings, Fonts & Colors is also backed by settings.json, which keeps changes made in the UI synchronized with the underlying settings file. Advanced users can inspect, edit, share, or revert customizations directly through the file while continuing to use the UI.\n\nKeyboard Shortcuts is now available in Insiders\n\nThe latest Visual Studio Insiders release brings another important part of the IDE customization experience into the unified settings platform: Keyboard Shortcuts.\n\nThe new experience gives you a single place to apply a keyboard scheme, find specific commands, see their current shortcuts, and manage your overall key bindings.\n\nIf you use keyboard shortcuts heavily, we’d especially like you to try this one. Install the latest Insiders release, spend some time with the new experience, and tell us what works well and whether there are any gaps that make it harder to use.\n\nHelp us keep improving!\n\nWe believe these updates are meaningful steps forward, but we’d love to know what you think! We want to hear how the overall settings experience is working for you, where it could be better, and what you’d like to see us improve next.\n\nFonts & Colors is already a good example of the difference your feedback can make. Based on early feedback from Insiders, we’ve already made layout improvements that maximize screen real-state usage vs what we shipped on the 18.12 update.\n\nPlease take this short survey and tell us how the overall experience is working for you. We’re particularly interested in whether you can find the settings you need, how easy they are to change, and where you feel the experience still needs work.\n\nIf you’ve found a specific problem or have a detailed feature request, please share it through Developer Community so we can look further into it.\n\nThanks for helping us continue to improve the experience!",
+   "links": [
+    {
+     "text": "November update",
+     "href": "https://devblogs.microsoft.com/visualstudio/visual-studio-november-update-faster-workflows-better-reviews/"
+    },
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/FaCAni.gif"
+    },
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/KeyAni.gif"
+    },
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/12/usx-fix-hr.webp"
+    },
+    {
+     "text": "short survey",
+     "href": "https://forms.cloud.microsoft/r/K3ryVuknJM"
+    },
+    {
+     "text": "Developer Community",
+     "href": "https://developercommunity.visualstudio.com/VisualStudio"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/11/FaCAni.gif"
+  },
+  {
+   "id": "vs-257928",
+   "wpId": 257928,
+   "source": "visualstudio",
+   "date": "2026-12-03",
+   "publishedAt": "2026-12-03T20:00:14Z",
+   "modifiedAt": "2026-12-03T20:25:12Z",
+   "title": "Make your next learning decision count with Pluralsight",
+   "url": "https://devblogs.microsoft.com/visualstudio/make-your-next-learning-decision-count-with-pluralsight/",
+   "categories": [
+    "Visual Studio"
+   ],
+   "lede": "Last week, at VSLive! in Orlando, I spoke with dozens of Visual Studio subscribers who are working to more effectively position themselves and their learning investments in the midst of a rapidly changing industry. I heard one thing that particularly stood out while I was there: Prioritizing which skills to improve next can be […]",
+   "text": "Last week, at VSLive! in Orlando, I spoke with dozens of Visual Studio subscribers who are working to more effectively position themselves and their learning investments in the midst of a rapidly changing industry.\n\nI heard one thing that particularly stood out while I was there: Prioritizing which skills to improve next can be an overwhelming challenge. There’s so much to tackle and time is limited. And let’s face it: sometimes we don’t know what we don’t know.\n\nConsider a developer who wants to strengthen their Azure skills.\n\nThey could explore identity and access management, application architecture, networking, or monitoring. If they’re considering implementing secure access to Azure services, they may benefit from strengthening their knowledge of managed identities and role-based access control. A developer working to improve application availability might have more immediate reasons to focus on monitoring and resiliency over other skills.\n\nWith all the relevant learning areas, if you could make the time to improve one technical skill over the next few months, how would you decide which skill to focus on?\n\nGet a clearer picture of your current skills\n\nUnderstanding your current proficiency level can help you make an informed decision about what to learn next. While you probably have a good sense of the technologies you work with regularly, a structured evaluation can introduce technical questions and scenarios that go beyond what you encounter in your everyday development work.\n\nThat’s where Skill IQ Discovery assessments can help. For example, the Managing Microsoft Azure Identity and Security assessment offered by Pluralsight covers subjects such as multi-factor authentication, role-based access control, managed identities, and hybrid identity. Completing the assessment gives participants a way to evaluate their knowledge across these areas.\n\nAfter completing the assessment, they can review their proficiency results against those of other assessment takers, examine the answers to each question, and consider recommended learning resources based on their assessment results.\n\nTurn assessment results into learning priorities\n\nLet’s consider a developer working on an application that uses several Azure services. After completing an assessment, the developer reviews their answers and recognizes opportunities to strengthen their understanding of both hybrid identity and Azure role-based access control (RBAC).\n\nHybrid identity is less familiar to them, making it a tempting place to start. But their team has been troubleshooting access problems involving role assignments across several Azure resources.\n\nA stronger understanding of RBAC could help the developer investigate how permissions are assigned, determine whether access is scoped appropriately, and recognize when permissions are broader than necessary.\n\nAlthough hybrid identity represents a less familiar area, strengthening their understanding of RBAC could have a more immediate impact on their work.\n\nInstead of treating every knowledge gap as a new learning assignment, the developer can use their assessment findings to identify a priority, explore the relevant Pluralsight learning resources, and apply what they’ve learned to the team’s current challenges.\n\nPut your Pluralsight benefit to work\n\nEligible Visual Studio subscribers can access Skill IQ Discovery assessments, learning paths, labs and curated learning content through Pluralsight. These resources can support the different stages of your learning process.\n\nYou might begin with a Skill IQ Discovery assessment to establish a baseline. After reviewing your results, you can browse Pluralsight’s recommended content and select courses or learning paths that align with your assessment results for targeted learning. And there are plenty of opportunities to apply new concepts through hands-on learning.\n\nExplore Pluralsight through your Visual Studio Subscription\n\nIf you’re an eligible Visual Studio subscriber and haven’t explored your Pluralsight benefit, visit the Visual Studio Subscriber Benefits portal, find Pluralsight under Professional Development, and activate your benefit.",
+   "links": [
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/12/Blog_Pluralsight_choose-next-skill_banner-scaled.webp"
+    },
+    {
+     "text": "Visual Studio Subscriber Benefits portal",
+     "href": "https://aka.ms/myvs"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/12/Blog_Pluralsight_choose-next-skill_banner-scaled.webp"
   }
  ]
 }
