@@ -1,7 +1,7 @@
 {
  "source": "vscode",
- "fetchedAt": "2026-12-04T02:25:24.325Z",
- "count": 745,
+ "fetchedAt": "2026-12-11T00:32:25.749Z",
+ "count": 765,
  "releases": [
   {
    "version": "1.108",
@@ -338,6 +338,14 @@
    "downloadVersion": "1.149.0",
    "title": "Visual Studio Code 1.149",
    "itemCount": 16
+  },
+  {
+   "version": "1.150",
+   "date": "2026-12-09",
+   "url": "https://code.visualstudio.com/updates/v1_150",
+   "downloadVersion": "1.150.0",
+   "title": "Visual Studio Code 1.150",
+   "itemCount": 20
   }
  ],
  "items": [
@@ -9418,6 +9426,258 @@
    "date": "2026-12-02",
    "source": "vscode",
    "url": "https://code.visualstudio.com/updates/v1_149"
+  },
+  {
+   "h2": "Release highlights",
+   "title": "Release highlights",
+   "text": "This week, working across folders and repositories no longer requires separate sessions. Keep working from your phone or browser, and give agents the runtime context they need to help diagnose bugs.\n- Multi-root workspaces: Work across multiple local folders and Git repositories in one Agents window session (Experimental).\n- Remote sessions (Experimental): Use your own model routers and model API keys across remote agent hosts.\n- Continue on web or mobile: Check progress or answer an agent's questions in your browser, or scan a QR code to pick up the session in GitHub Mobile (Experimental).\n- Debug session context: Attach a debug session or paused debugger items to chat so an agent can help diagnose a bug without you copying runtime details.\n- Sandbox profiles: Reuse sandbox settings across remote agent hosts while applying different rules where needed.\n- SHA-256 Git repositories: Work with repositories that use SHA-256 commit hashes in Source Control and agent workflows.",
+   "links": [],
+   "id": "vsc-1.150-01",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agents",
+   "title": "Multi-root workspace support (Experimental)",
+   "text": "Setting: sessions.workspaces.enabled\n\nTasks often span more than one folder or repository. You can work across multiple local folders and Git repositories in a single Agents window session, either by adding folders on the fly to a session or by saving reusable workspaces.\n- Multi-folder sessions. Add local folders before sending a prompt or during a running chat with Add Context > Folder, and remove added folders anytime except the default folder. This works without enabling any setting.\n- Reusable workspaces. Create named .code-workspace workspaces with custom icons, colors, and a default folder from New > New Workspace, and group sessions by workspace in the Sessions list.\n- Per-repository changes and worktrees. Filter, commit, and discard changes per Git repository in the Changes tab, or select New Worktree for All Folders to create a separate worktree for each Git repository in the session up front.\n- Editor handoff.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/agents-window#_work-across-multiple-folders-and-workspaces"
+   ],
+   "id": "vsc-1.150-02",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agents",
+   "title": "Resume agent sessions after VS Code restarts",
+   "text": "Setting: chat.agentHost.resumeSessionsAfterRestart\n\nYou no longer have to wait for your agents to finish before you update VS Code. When VS Code restarts, for example because of an update, local Copilot harness sessions that were still active will continue automatically once VS Code is back.\n\nSessions that are waiting for your input, such as a tool confirmation or a question, don't continue on their own, so VS Code still warns you about them before it restarts.\n\nTo also continue sessions after you quit VS Code, set chat.agentHost.resumeSessionsAfterRestart to afterShutdown, or set it to off to turn off this behavior.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/agent-harnesses"
+   ],
+   "id": "vsc-1.150-03",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agents",
+   "title": "Use your own model keys on remote agent hosts (Experimental)",
+   "text": "Setting: chat.agentHost.byokModels.directEndpoints.enabled\n\nPreviously, models you add with your own API key (BYOK) weren't available in remote agent host sessions. For local sessions, every request went through VS Code before it reached your provider.\n\nWith chat.agentHost.byokModels.directEndpoints.enabled, VS Code shares your BYOK provider groups with your local and remote agent hosts. The agent host then calls each provider's endpoint directly with the group's API key. Azure providers that use your Microsoft account instead of an API key also work.\n\nYour BYOK models appear in the model picker for sessions on remote agent hosts, such as hosts you connect to over SSH, a dev tunnel, or WSL. Agent hosts keep your keys in memory only. A remote host only receives models with public HTTPS endpoints that it can reach, so a model on your machine or local network, such as Ollama on localhost, is only available in local sessions.\n\nThis feature is still experimental.",
+   "links": [
+    "https://code.visualstudio.com/docs/agent-customization/model-providers#_bring-your-own-language-model-key",
+    "https://code.visualstudio.com/docs/agents/run/remote-agent-sessions",
+    "https://github.com/microsoft/vscode/issues"
+   ],
+   "id": "vsc-1.150-04",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agents",
+   "title": "Model routers on remote agent hosts (Experimental)",
+   "text": "Setting: chat.copilot.modelRouter.enabled\n\nPreviously, a session on a remote agent host only offered the model routers that are stored on the remote machine and not the ones on your computer.\n\nVS Code now shares the routers on your computer with the remote agent hosts it connects to directly, such as hosts you connect to over SSH, a dev tunnel, or WSL. Your routers appear on the Routers tab of the model picker in sessions on those hosts. From there, you can select New Router, or open a router's details and select Edit Router, to create or change a router without leaving the remote session.\n\nRouting happens on the remote host, so a route can only use the models that are available there. Anyone that connects to that host can read the router configuration you share on it. A computer shared as a GitHub environment doesn't receive your routers and offers the routers stored on that computer instead.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/remote-agent-sessions",
+    "https://code.visualstudio.com/docs/agent-customization/automatic-model-selection#_use-model-routers"
+   ],
+   "id": "vsc-1.150-05",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sessions",
+   "title": "Continue sessions on the web or on your phone (Experimental)",
+   "text": "Setting: chat.agentHost.openOnWebAndMobile.enabled\n\nKeep a code-change session moving when you step away from your development machine by checking the agent's progress or answering its questions. Scan a QR code to continue the session in GitHub Mobile, or open it in the Agents window in your browser.\n\nTo continue a session, select Continue on > Web or Mobile from its context menu or More Actions menu. You can also select Continue on Web or Continue on Mobile under the last response.\n\nThis works for cloud sessions, sessions on computers shared as GitHub environments, and local sessions. If needed, VS Code offers to share your computer as a GitHub environment. Sessions on computers shared through dev tunnels can continue on the web only.",
+   "links": [],
+   "id": "vsc-1.150-06",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sessions",
+   "title": "Identify sessions that need follow-up (Preview)",
+   "text": "Setting: sessions.list.needsYou.enabled\n\nAgents sometimes end a turn with a plain-text question, such as \"Should I also update the tests?\", instead of using a question prompt. This can make a session look finished and go unnoticed even though it still needs your response.\n\nWith the setting enabled, a Copilot decision model checks the last message of finished sessions and flags those that need your response. The session shows the same icon as a session waiting for input in every sessions-list grouping, whether or not Inbox mode is enabled. In Inbox mode, flagged sessions also appear above other finished sessions.\n\nThe hover and screen reader label of the session explain why it is flagged. This feature sends session titles and the last agent message to the decision model with your Copilot account. Administrators can control it with the ChatSessionsDecisionModels policy.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/sessions/organize-sessions#_triage-sessions-with-inbox-mode"
+   ],
+   "id": "vsc-1.150-07",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sessions",
+   "title": "Inbox priorities (Preview)",
+   "text": "Settings: sessions.list.inboxPriorities.enabled, sessions.list.inboxPrioritiesHint.enabled\n\nInbox mode groups your Agents Window sessions by what needs your attention. However, priorities differ from person to person, so Inbox can use a Copilot decision model to raise sessions that match your own priorities.\n\nWith sessions.list.inboxPriorities.enabled, you can describe your priorities in ~/.copilot/inbox.md: each heading is a priority, and the text below it describes the priority. Sessions that match a priority appear first in their Inbox section, whether they are in inbox, working, on hold, or acknowledged.\n\nRun Edit Inbox Priorities from the Inbox ... menu or the Command Palette to create the file with commented examples and open it.\n\nWhen sessions.list.inboxPrioritiesHint.enabled is on and you haven't written any priorities yet, inbox shows a hint with keyboard-accessible actions to edit your priorities or dismiss the hint.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/sessions/organize-sessions#_triage-sessions-with-inbox-mode"
+   ],
+   "id": "vsc-1.150-08",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sessions",
+   "title": "Mark inbox sessions as high priority (Experimental)",
+   "text": "Setting: sessions.list.inboxHighPriority.enabled\n\nKeep an important session more noticeable as it moves between Inbox, Working, and Acknowledged, without pinning it or changing its status. Select Mark as High Priority from the context menu of one or more sessions. Flagged sessions appear first in their current section, and the usual sort order still applies within each priority tier.\n\nSelect the flag on a row, or press Enter or Space on it, to clear the priority of that session without opening it. Screen readers announce the high-priority state. This feature is available by default in Inbox mode, and you can turn it off with sessions.list.inboxHighPriority.enabled.",
+   "links": [],
+   "id": "vsc-1.150-09",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sessions",
+   "title": "Inbox category tabs (Experimental)",
+   "text": "Setting: sessions.list.inboxTabs.enabled\n\nIf you prefer switching between inbox categories over expanding and collapsing them, enable sessions.list.inboxTabs.enabled to show Inbox, Working, On Hold, and Acknowledged as tabs above the sessions list. When the sidebar is too narrow for the labels, the tabs show the category icons instead. Use the kbst(Left) and kbst(Right) arrow keys to switch categories, and kbst(Tab) to move into the list. Pinned sessions, drafts, and archived sessions keep their own sections.",
+   "links": [],
+   "id": "vsc-1.150-10",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sandboxing",
+   "title": "Repair missing sandbox dependencies on Linux agent hosts",
+   "text": "When agent sandboxing is enabled on a Linux agent host (such as a remote Linux host, WSL, or local Linux machine), it requires system dependencies like Bubblewrap (bwrap) and slirp4netns. Previously, if any of these dependencies were missing, you had to leave chat to install or configure them.\n\nNow, the sandbox warning banner in chat includes a repair action. Selecting Repair checks what is missing on that host and walks you through fixing it:\n- Shows the missing packages and exact commands before running anything.\n- Runs the installation in a terminal on the session's host, where you can enter your sudo password if prompted.\n- Asks for a separate confirmation before changing any system security settings, such as unprivileged user namespaces.\n- Re-checks the sandbox when installation finishes and offers to restart the agent host so the changes take effect.\n\nLearn more about installing sandbox dependencies.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/agent-sandboxing",
+    "https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_install-missing-sandbox-dependencies"
+   ],
+   "id": "vsc-1.150-11",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Agent sandboxing",
+   "title": "Sandbox profiles for remote environments",
+   "text": "Sandbox profiles let you save reusable sets of agent sandbox settings and assign different rules to each remote agent host. Sandbox profiles are now enabled by default.\n\nYou can create and manage sandbox profiles with Sandbox: Manage Sandbox Profiles and assign different rules to each remote agent host in Manage Remote Environments in the Agents window.\n\nChanges you make to a profile will sync to your remote hosts, and if a conflict occurs between your local copy and the host's copy, you can explicitly update the host with your local version by using the Sync button in Manage Remote Environments.",
+   "links": [
+    "https://code.visualstudio.com/docs/agents/run/agent-sandboxing#_use-sandbox-profiles-for-remote-hosts"
+   ],
+   "id": "vsc-1.150-12",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Cards in the multi diff editor",
+   "text": "Setting: multiDiffEditor.experimental.variant\n\nReview multi-file changes by file in the multi diff editor, which displays each file in its own card, for example when you view all changes of a commit. To go back to the previous layout, set multiDiffEditor.experimental.variant to noCards.\n\n| After | Before |\n| --- | --- |\n| | |",
+   "links": [],
+   "id": "vsc-1.150-13",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Actions for new untitled files",
+   "text": "Setting: workbench.editor.experimental.emptyEditorHintActions\n\nThe redesigned empty editor experience for new untitled files is now enabled by default. Instead of showing inline links on the first line, a list of actions is shown. This lets you start typing immediately without accidental clicks. There are several actions available, such as generating code, selecting a language, reopening the file in another editor such as the Markdown editor, or starting a new chat editor.\n\nYou can start typing or select dismiss to hide the hint for the current editor, or select Don't Show Again to turn off empty editor hints altogether.",
+   "links": [],
+   "id": "vsc-1.150-14",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Modern file icons in color",
+   "text": "You can now add color to the Modern file icons while keeping the same file and folder associations. Run Preferences: File Icon Theme and select VS Code Modern Color Icons.",
+   "links": [],
+   "id": "vsc-1.150-15",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Find icons by meaning",
+   "text": "Icon pickers now search aliases, tags, categories, and descriptions, so you can find an icon without knowing its exact name. For example, search for test in a terminal's Change Icon picker to find testing-related icons.",
+   "links": [],
+   "id": "vsc-1.150-16",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Editor experience",
+   "title": "Sharper GPU rendering on Windows (Experimental)",
+   "text": "Setting: editor.experimentalGpuAcceleration\n\nThe experimental GPU renderer that we introduced in the last release now renders text like the DOM editor on Windows:\n- ClearType: text uses LCD (subpixel) antialiasing, like the rest of VS Code, instead of grayscale antialiasing that looked blurry (#351651).\n- No more drifting text: at display scales and zoom levels such as 125% or 175%, letters no longer drift away from the cursor and the selection or overlap each other (#351715).\n- Crisper edges: text baselines, selections, and other backgrounds line up with whole device pixels, so they look sharp at fractional display scales and when you zoom out.\n\nThe GPU renderer also works in notebook cells now, with line numbers and cell backgrounds (#351726).\n\nClearType requires WebGPU. When VS Code falls back to WebGL2, text stays grayscale.\n\nTo try it, set editor.experimentalGpuAcceleration to on. Let us know how it works for you by filing an issue.",
+   "links": [
+    "https://code.visualstudio.com/updates/v1_149#_gpu-rendering-in-the-editor-experimental",
+    "https://github.com/microsoft/vscode/issues/351651",
+    "https://github.com/microsoft/vscode/issues/351715",
+    "https://github.com/microsoft/vscode/issues/351726"
+   ],
+   "id": "vsc-1.150-17",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Source control",
+   "title": "Support for SHA-256 repositories",
+   "text": "VS Code now supports Git repositories that use SHA-256 object IDs (64-character commit hashes), which are available in public preview on GitHub. You can work with SHA-256 repositories across the built-in Git integration and agent workflows just as you do with SHA-1 repositories.",
+   "links": [
+    "https://github.blog/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+   ],
+   "id": "vsc-1.150-18",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Debugging",
+   "title": "Add debug session context to chat",
+   "text": "Diagnose and fix bugs with an agent by attaching a running debug session or paused debugger items to a prompt in the Chat view.\n\nIn an editor window's Chat view, select Add Context (+) > Debug Session to attach a running or paused session, or right-click a session in Call Stack or an item in Variables or Watch and select Add to Chat.\n\nA full session attachment captures a point-in-time snapshot of the session state, call stack, breakpoints, watch expressions, loaded variables, and recent Debug Console output, including in remote workspaces and with remote Agent Hosts.\n\nAttaching a debug session doesn't give the agent live debugger control, and the snapshot stays attached even if the session ends before you send. Learn more about adding debug session context to chat or follow the guide for debugging and fixing a bug with an agent.",
+   "links": [
+    "https://code.visualstudio.com/docs/chat/copilot-chat-context#_add-debug-session-context",
+    "https://code.visualstudio.com/docs/agents/guides/fix-a-bug-with-agents"
+   ],
+   "id": "vsc-1.150-19",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
+  },
+  {
+   "h2": "Deprecated features and settings",
+   "title": "Upcoming deprecations",
+   "text": "- The Local harness is deprecated and will be removed in February 2027.",
+   "links": [
+    "https://code.visualstudio.com/updates/v1_146#_copilot-harness-and-deprecation-of-the-local-harness"
+   ],
+   "id": "vsc-1.150-20",
+   "version": "1.150",
+   "date": "2026-12-09",
+   "source": "vscode",
+   "url": "https://code.visualstudio.com/updates/v1_150"
   }
  ]
 }

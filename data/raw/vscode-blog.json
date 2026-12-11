@@ -1,9 +1,9 @@
 {
  "source": "vscode-blog",
- "fetchedAt": "2026-12-04T02:25:26.966Z",
- "count": 21,
- "since": "2026-11-26",
- "until": "2026-12-03",
+ "fetchedAt": "2026-12-11T00:32:27.319Z",
+ "count": 22,
+ "since": "2026-12-03",
+ "until": "2026-12-10",
  "items": [
   {
    "id": "vscb-docfind",
@@ -856,6 +856,46 @@
     }
    ],
    "image": "https://code.visualstudio.com/assets/blogs/2026/12/01/inline_suggestions_technical_report.png"
+  },
+  {
+   "id": "vscb-vscode-sweeper",
+   "source": "vscode-blog",
+   "date": "2026-12-10",
+   "title": "VS Code Sweeper: reviewing 25,000 issues, and when we let a bot close one",
+   "url": "https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper",
+   "lede": "In April, Peter Steinberger, the creator of OpenClaw, tweeted that ClawSweeper, his issue-triage tool for the OpenClaw repositories, had \"closed around 4000 issues today\".",
+   "text": "On this page\n\nWhy a sweeper\n\nIn April, Peter Steinberger, the creator of\nOpenClaw, tweeted that\nClawSweeper, his issue-triage tool\nfor the OpenClaw repositories, had \"closed around 4000 issues\ntoday\".\n\nWe wondered how we could use the same idea for VS Code. VS Code\ngets close to a hundred new issues a day and has around 19,000 open at any\ntime. We're still a small team, and keeping up with all of them is hard. Many\nof the open issues are already resolved: duplicates, bugs that were fixed under\nanother report, requests for a feature that has shipped in the meantime. Finding them is\ntime-consuming work, and ClawSweeper looked like a promising way to automate\nit.\n\nWe also had a concern. If a bot incorrectly closes an issue report that somebody wrote with care,\nthat person doesn't write to correct us. They stop filing issues altogether.\n\nWe've used AI for\ntriage\nfor a long time, but only for new issues. For the historic backlog, there's only the\nyearly issue grooming exercise.\nToday's models can go much further. They can read a five-year-old bug report, verify in the code whether\nthe problem is still there, search for the issue that replaced it, and draft\nthe comment an engineer would write.\n\nSo we built the VS Code Sweeper, an AI-powered review tool inspired by\nClawSweeper that works through our open backlog.\n\nPropose first\n\nClawSweeper closes the issues it reviews, which was the right choice for the\nOpenClaw team and their repositories. From the start, we took a different\napproach for VS Code: the sweeper proposes, and team members decide. Our goal\nwas still to close issues automatically once we could show it was safe.\n\nThat took four months, from the end of June to late October 2026. Here's where we\nare today. The sweeper has reviewed more than 25,000 issues and\nproposed closing about 3,300 of them. Three out of four of those are closed.\nEngineers closed most of them, and a bot closed about 670. Six closes were\nwrong, as far as we know, and one of those was the bot's.\n\nWe rolled this out in three steps:\n\n- End of June: the sweeper reviews issues and only proposes.\n\n- August: a second review by a different model checks the close proposals.\n\n- Since late October: a bot closes issues whose proposals passed the second\nreview. Today, a team member reads every reply to a close.\n\nA sweeper that only proposes\n\nThe sweeper itself doesn't comment on an issue, add a label, or close it. For\nevery issue, it writes a verdict: keep open, move to a different\narea, ask the reporter for more information, or propose a close. \"Keep open\"\nis the default. A close proposal must name its evidence, such as the duplicate\nissue or the commit with the fix, and it comes with a comment written the way\nan engineer would write it.\n\nHere's an example from an October 2018 issue report,\nSort lines sorts quoted values inconsistently.\nThe confidence score and second review shown here are explained later in this post.\n\nField |\nThis issue |\n\nDecision |\nPropose close: duplicate of #48123, an older issue about punctuation ordering in Sort Lines |\n\nConfidence |\n0.94 |\n\nProposed comment |\n\"Thanks for the report. This is covered by #48123, which discusses punctuation ordering in Sort Lines Ascending and includes the same quoted-prefix behavior. This report adds a useful double-quoted JSON example: \"abc-def\" sorts before \"abc\", although the unquoted values sort in the opposite order.\" |\n\nSecond review |\nConfirmed: \"Both come from Sort Lines using localeCompare, which orders punctuation by Unicode collation rather than by ASCII. … ASCII symbol ordering fixes both.\" |\n\nOutcome |\nClosed as a duplicate on November 6, 2026, without a person, by the automatic close described later in this post. No reply since. |\n\nEngineers see the verdicts on a page in vscode-tools, the VS Code team's internal\nwebsite. Selecting Apply & close posts the comment and closes\nthe issue under the engineer's own GitHub account. The comment gets a 🤖\nprefix, so readers of the issue can see that AI helped.\n\nThe sweeper page in vscode-tools, Propose close tab: each row carries the\nreason, the second review's verdict, and the one-click actions.",
+   "links": [
+    {
+     "text": "OpenClaw",
+     "href": "https://github.com/openclaw/openclaw"
+    },
+    {
+     "text": "ClawSweeper",
+     "href": "https://github.com/openclaw/clawsweeper"
+    },
+    {
+     "text": "\"closed around 4000 issues today\"",
+     "href": "https://x.com/steipete/status/2047982647264059734"
+    },
+    {
+     "text": "used AI for triage",
+     "href": "https://code.visualstudio.com/blogs/2026/03/13/how-VS-Code-Builds-with-AI"
+    },
+    {
+     "text": "issue grooming exercise",
+     "href": "https://github.com/microsoft/vscode/wiki/Issue-Grooming"
+    },
+    {
+     "text": "Sort lines sorts quoted values inconsistently",
+     "href": "https://github.com/microsoft/vscode/issues/60978"
+    },
+    {
+     "text": "#48123",
+     "href": "https://github.com/microsoft/vscode/issues/48123"
+    }
+   ],
+   "image": "https://code.visualstudio.com/assets/blogs/2026/12/10/vscode-sweeper-social-image.png"
   }
  ]
 }
