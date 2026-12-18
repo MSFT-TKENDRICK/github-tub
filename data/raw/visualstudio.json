@@ -1,9 +1,9 @@
 {
  "source": "visualstudio",
- "fetchedAt": "2026-12-11T00:32:26.561Z",
- "count": 70,
- "since": "2026-12-03",
- "until": "2026-12-10",
+ "fetchedAt": "2026-12-18T00:31:38.120Z",
+ "count": 71,
+ "since": "2026-12-10",
+ "until": "2026-12-17",
  "items": [
   {
    "id": "vs-255343",
@@ -2951,6 +2951,40 @@
     }
    ],
    "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/12/Blog_Syncfusion-Essential-Studio_banner-scaled.webp"
+  },
+  {
+   "id": "vs-258010",
+   "wpId": 258010,
+   "source": "visualstudio",
+   "date": "2026-12-17",
+   "publishedAt": "2026-12-17T23:30:25Z",
+   "modifiedAt": "2026-12-17T19:34:07Z",
+   "title": "When your next development project can’t wait",
+   "url": "https://devblogs.microsoft.com/visualstudio/when-your-next-development-project-cant-wait/",
+   "categories": [
+    "Visual Studio"
+   ],
+   "lede": "It’s late Thursday afternoon when a colleague asks if you can investigate a proposed application enhancement before Monday’s project meeting. You know the codebase well, have a few ideas you’d like to further examine, and could probably put together a proof of concept in just a few hours. But your immediate challenge is getting a […]",
+   "text": "It’s late Thursday afternoon when a colleague asks if you can investigate a proposed application enhancement before Monday’s project meeting. You know the codebase well, have a few ideas you’d like to further examine, and could probably put together a proof of concept in just a few hours.\n\nBut your immediate challenge is getting a separate environment up and running where you can develop and test your ideas. You’ll need access to relevant software, and submitting purchase requests, securing software licenses, and tracking down installation media could take more time than you reasonably have to complete the request.\n\nLicensing the developer rather than the environment\n\nBefore putting together a request for additional software licenses, consider what kind of licensing will be needed to establish your test environment. While production software licensing requirements often depend on factors such as processors, devices, and users, some development and testing licensing models take a different approach.\n\nWith per-user licensing that supports multiple installations, establishing another development and testing environment doesn’t necessarily introduce additional software licensing costs. This can make it more practical to undertake smaller investigations before committing to a larger development project.\n\nThere are considerations for team collaboration, too. Appropriately licensed developers can work independently in their own environments or collaborate in a shared environment without necessarily requiring additional software licenses for each installation. As you explore your ideas ahead of Monday’s meeting, having the flexibility to bring a colleague into your investigation could be particularly valuable.\n\nSome development and testing licenses also accommodate qualifying user acceptance testing by business stakeholders who don’t hold those same licenses. This gives you an opportunity to involve the people you’re developing solutions for as you evaluate new functionality for release.\n\nGive yourself room to explore\n\nOf course, having the licensing rights to establish your environment is only part of the equation. Having access to a range of software releases and editions can open up additional development opportunities, particularly when your work spans different generations of technology.\n\nAccess to multiple software releases also gives you the flexibility to investigate application enhancements and technology upgrades independently. You could evaluate functionality against the software releases your organization uses today while separately investigating compatibility with newer releases. Testing across software versions will also help inform your organization’s technology roadmap by showing what your applications may need before the next upgrade.\n\nWhat if you already had everything you needed?\n\nIf you have access to Visual Studio, you may already have a Visual Studio Subscription. Eligible subscriptions come with access to current and previous releases of Microsoft software, including Windows, Windows Server, SQL Server, Visual Studio, Microsoft Office, and Visio, along with product keys where required.\n\nThe per-user licensing model we touched on earlier is one of the advantages of a Visual Studio Subscription. For covered products like Windows Server and SQL Server, licensed subscribers can install and use the software across multiple machines for development and testing without having to purchase separate production software licenses for those installations.\n\nThink back to that Thursday afternoon request. With the software resources readily available to you, imagine arriving at Monday’s meeting with a working proof of concept, an alternative recommendation, and findings that help your colleagues better understand the scope of the proposed work.\n\nI encourage you to visit my.visualstudio.com and spend a few minutes exploring the Downloads and Product Keys sections of your subscriber portal. You might discover software resources that give you more flexibility to explore new ideas, respond to unexpected development requests, and contribute to your organization’s future development plans.",
+   "links": [
+    {
+     "text": "",
+     "href": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/12/Blog_downloads_banner_v2-scaled.webp"
+    },
+    {
+     "text": "my.visualstudio.com",
+     "href": "https://aka.ms/myvs"
+    },
+    {
+     "text": "Subscription level and program",
+     "href": "https://learn.microsoft.com/en-us/visualstudio/subscriptions/product-availability"
+    },
+    {
+     "text": "Visual Studio licensing guidance",
+     "href": "https://www.microsoft.com/licensing/guidance/Visual-Studio"
+    }
+   ],
+   "image": "https://devblogs.microsoft.com/visualstudio/wp-content/uploads/sites/4/2026/12/Blog_downloads_banner_v2-scaled.webp"
   }
  ]
 }
